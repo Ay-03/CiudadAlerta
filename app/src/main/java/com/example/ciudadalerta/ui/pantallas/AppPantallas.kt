@@ -12,6 +12,7 @@ import com.example.ciudadalerta.ui.componentes.ConfirmDeleteDialog
 
 @Composable
 fun AppPantallas(
+    onCerrarSesion: () -> Unit,
     viewModel: IncidenciasViewModel = viewModel()
 ) {
     val uiState = viewModel.uiState
@@ -41,7 +42,8 @@ fun AppPantallas(
             onIncidenciaClick = {  viewModel.onIncidenciaClicked(it) },
             onEditClick = { viewModel.onEditClicked(it) },
             onDeleteClick = { viewModel.onDeleteClicked(it) },
-            onAddClick = {viewModel.onAddClicked()}
+            onAddClick = {viewModel.onAddClicked()},
+            onCerrarSesion = onCerrarSesion
         )
     } else {
         PantallaDetalle(

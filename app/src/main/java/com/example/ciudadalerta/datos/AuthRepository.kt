@@ -72,10 +72,14 @@ object AuthRepository {
     // convierte los errores de Firebase en mensajes claros
     // WeakPassword es un tipo de InvalidCredentials, va primero
     private fun mensajeError(e: Exception?): String = when (e) {
+        // solo saltaria si se ponen reglas mas estrictas en Authentication
         is FirebaseAuthWeakPasswordException -> "La contraseña es demasiado debil"
+        // sale en el login con correo o  contraseña incorrecta
         is FirebaseAuthInvalidCredentialsException -> "Correo o contraseña incorrectos"
         is FirebaseAuthInvalidUserException -> "No existe ninguna cuenta con ese correo"
+        // sale en el registro con un correo ya usado
         is FirebaseAuthUserCollisionException -> "Ya existe una cuenta con ese correo"
+        // sale sin internet
         is FirebaseNetworkException -> "Sin conexion. Revisa tu internet"
         else -> "No se ha podido completar la operacion"
     }

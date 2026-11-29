@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -32,7 +33,8 @@ fun PantallaLista(
     onIncidenciaClick: (Incidencia) -> Unit,
     onEditClick: (Incidencia) -> Unit,
     onDeleteClick: (Incidencia) -> Unit,
-    onAddClick: () -> Unit
+    onAddClick: () -> Unit,
+    onCerrarSesion: () -> Unit
 ) {
 
     Scaffold(
@@ -53,14 +55,22 @@ fun PantallaLista(
                 .padding(paddingValues)
         ) {
             // Nombre de la aplicacion mas trde ponre el menu
-            Text(
-                text = "CiudadAlerta",
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
-            )
+            Box(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "CiudadAlerta",
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                )
+                IconButton(
+                    onClick = onCerrarSesion,
+                    modifier = Modifier.align(Alignment.CenterEnd)
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = "Cerrar sesion")
+                }
+            }
 
             // Saludo y etiqueta "X activas"
             Column(
@@ -217,7 +227,8 @@ fun PantallaListaPreview() {
             onIncidenciaClick = { },
             onEditClick = {  },
             onDeleteClick = { },
-            onAddClick = {}
+            onAddClick = {},
+            onCerrarSesion = {}
         )
     }
 }

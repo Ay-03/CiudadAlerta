@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.ciudadalerta.ui.pantallas.AppPantallas
+import com.example.ciudadalerta.ui.pantallas.AppNavegacion
 import com.example.ciudadalerta.ui.theme.CiudadAlertaTheme
 
 class MainActivity : ComponentActivity() {
@@ -14,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CiudadAlertaTheme {
-                AppPantallas()
+                AppNavegacion()
             }
         }
     }
