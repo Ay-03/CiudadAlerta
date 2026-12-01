@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "772541428268",
+    "project_id": "ciudadalerta-63e3b",
+    "storage_bucket": "ciudadalerta-63e3b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:772541428268:android:02c692c2a6f1c6f23ad789",
+        "android_client_info": {
+          "package_name": "com.example.ciudadalerta"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDebDU582234xF7URhHiyh4cnbZ7Ar994s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
