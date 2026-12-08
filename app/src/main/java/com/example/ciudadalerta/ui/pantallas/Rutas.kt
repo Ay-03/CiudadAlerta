@@ -11,5 +11,14 @@ object Rutas {
     const val RECUPERAR_CLAVE = "recuperar_clave"
 
     // area principal de momento una sola pantalla: lista + detalle por estado
+    const val INICIO = "inicio"
     const val INCIDENCIAS = "incidencias"
+
+    // Detalle de una incidencia
+    const val DETALLE = "detalle/{incidenciaId}"
+
+    fun detalle(incidenciaId: Int): String {
+        return "detalle/$incidenciaId"
+    }
+
 }
