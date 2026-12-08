@@ -16,6 +16,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -23,6 +25,7 @@ import com.example.ciudadalerta.datos.datosEjemplo
 import com.example.ciudadalerta.modelos.Incidencia
 import com.example.ciudadalerta.ui.componentes.Etiqueta
 import com.example.ciudadalerta.ui.componentes.FotoIncidencia
+import com.example.ciudadalerta.ui.componentes.colorEstado
 import com.example.ciudadalerta.ui.theme.CiudadAlertaTheme
 
 @Composable
@@ -33,48 +36,38 @@ fun PantallaDetalle(
     onEditar: () -> Unit,
     onBorrar: () -> Unit
 ) {
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .padding(paddingValues)
+                .verticalScroll(rememberScrollState())
         ) {
-            // imagen en el centro y boton de volver arriba a la izquierda
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(220.dp)
+                    .height(300.dp)
             ) {
                 FotoIncidencia(
                     incidencia = incidencia,
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .size(90.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                    modifier = Modifier.fillMaxSize()
                 )
-                Button(
-                    onClick = onVolver,
-                    shape = CircleShape,
-                    contentPadding = PaddingValues(0.dp),
+                // capa oscura suave para que se vean los iconos blancos de la barra
+                Box(
                     modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(16.dp)
-                        .size(48.dp)
-                ) {
-                    Icon(Icons.Default.ArrowBack, contentDescription = null)
-                }
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.25f))
+                )
             }
-
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f)
+                    .offset(y = (-28).dp)
                     .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .verticalScroll(rememberScrollState())
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -85,9 +78,10 @@ fun PantallaDetalle(
                 ) {
                     Text(
                         text = incidencia.categoria.etiqueta,
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary
                     )
-                    Etiqueta(incidencia.estado.etiqueta)
+                    Etiqueta(incidencia.estado.etiqueta, incidencia.estado.colorEstado())
                 }
 
                 Text(
@@ -105,7 +99,6 @@ fun PantallaDetalle(
                         style = MaterialTheme.typography.labelMedium
                     )
                 }
-
 
 
                 // Linea separadora
@@ -160,9 +153,16 @@ fun PantallaDetalle(
                     }
                 }
             }
-        }
-    }
 
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f))
+                .windowInsetsPadding(WindowInsets.statusBars)
+        )
+    }
 }
 
 @Preview(showBackground = true)
