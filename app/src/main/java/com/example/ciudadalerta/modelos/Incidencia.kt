@@ -8,5 +8,5 @@ data class Incidencia(
     val fechaHora: String,
     val estado: Estado,
     val direccion: String,
-    val fotoRes: Int? = null
+    val fotoRes: String? = null
 )
